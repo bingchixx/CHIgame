@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>街頭對決</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="stage-wrap" aria-label="街頭對決遊戲區">
+        <div class="topbar">
+          <div class="fighter-card">
+            <span class="fighter-name">你</span>
+            <div class="health-track" aria-label="玩家血量">
+              <span id="playerHealth" class="health-fill player"></span>
+            </div>
+          </div>
+          <div id="roundStatus" class="round-status">READY</div>
+          <div class="fighter-card right">
+            <span class="fighter-name">對手</span>
+            <div class="health-track" aria-label="對手血量">
+              <span id="enemyHealth" class="health-fill enemy"></span>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="gameCanvas" width="960" height="540" aria-label="打鬥畫面"></canvas>
+
+        <div class="hud">
+          <div class="combo">
+            <span>連擊</span>
+            <strong id="comboCount">0</strong>
+          </div>
+          <button id="restartBtn" type="button">重新開始</button>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="控制按鈕">
+        <div class="move-pad">
+          <button class="control-btn" data-key="KeyW" type="button">↑</button>
+          <button class="control-btn" data-key="KeyA" type="button">←</button>
+          <button class="control-btn" data-key="KeyS" type="button">↓</button>
+          <button class="control-btn" data-key="KeyD" type="button">→</button>
+        </div>
+        <div class="action-pad">
+          <button class="control-btn attack" data-key="KeyJ" type="button">打</button>
+          <button class="control-btn block" data-key="KeyK" type="button">擋</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
